@@ -51,7 +51,7 @@ $rooms = mysqli_query($conn, "
 <thead class="table-dark">
     <tr>
         <th>ID</th><th>Hostel</th><th>Room No</th><th>Type</th>
-        <th>Price/Month</th><th>Capacity</th><th>Booked</th><th>Available</th>
+        <th>Price/Sem</th><th>Capacity</th><th>Booked</th><th>Available</th>
         <th>Action</th>
     </tr>
 </thead>

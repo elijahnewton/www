@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <div class="card mb-4">
   <div class="card-body">
     <h5><?= htmlspecialchars($room['hostel_name']) ?> – Room <?= htmlspecialchars($room['room_number']) ?></h5>
-    <p>Type: <?= $room['room_type'] ?> | Price: UGX. <?= $room['price'] ?>/month</p>
+    <p>Type: <?= $room['room_type'] ?> | Price: UGX. <?= $room['price'] ?>/Sem</p>
   </div>
 </div>
 
