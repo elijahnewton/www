@@ -3,7 +3,6 @@ require_once '../config/db.php';
 include '../includes/auth.php';
 include '../includes/header.php';
 
-// Fetch room details
 $room_id = (int)$_GET['room_id'];
 $room = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM rooms WHERE id = $room_id"));
 if (!$room) {
@@ -17,13 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $user_id = $_SESSION['user_id'];
     $booking_date = date('Y-m-d');
 
-    $hostel = mysqli_real_escape_string($conn, $room['hostel_name']);
-    $room_no = mysqli_real_escape_string($conn, $room['room_number']);
-    $type = mysqli_real_escape_string($conn, $room['room_type']);
-    $price = $room['price'];
-
-    $sql = "INSERT INTO bookings (user_id, hostel_name, room_number, room_type, price, checkin_date, booking_date, status)
-            VALUES ($user_id, '$hostel', '$room_no', '$type', $price, '$checkin', '$booking_date', 'Pending')";
+    $sql = "INSERT INTO bookings (user_id, room_id, checkin_date, booking_date, status)
+            VALUES ($user_id, $room_id, '$checkin', '$booking_date', 'Pending')";
     if (mysqli_query($conn, $sql)) {
         echo "<div class='alert alert-success'>Booking request submitted! Waiting for admin approval.</div>";
     } else {
@@ -48,5 +42,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <button type="submit" class="btn btn-primary">Submit Booking Request</button>
   <a href="browse_rooms.php" class="btn btn-secondary">Cancel</a>
 </form>
-
 <?php include '../includes/footer.php'; ?>

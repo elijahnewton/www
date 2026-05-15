@@ -32,11 +32,11 @@ $rooms = mysqli_query($conn, "
            COALESCE(b.booked, 0) AS booked
     FROM rooms r
     LEFT JOIN (
-        SELECT hostel_name, room_number, COUNT(*) AS booked
+        SELECT room_id, COUNT(*) AS booked
         FROM bookings
         WHERE status = 'Approved'
-        GROUP BY hostel_name, room_number
-    ) b ON r.hostel_name = b.hostel_name AND r.room_number = b.room_number
+        GROUP BY room_id
+    ) b ON r.id = b.room_id
     ORDER BY r.hostel_name, r.room_number
 ");
 ?>

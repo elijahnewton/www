@@ -8,11 +8,11 @@ $rooms = mysqli_query($conn, "
            COALESCE(b.booked, 0) AS booked
     FROM rooms r
     LEFT JOIN (
-        SELECT hostel_name, room_number, COUNT(*) AS booked
+        SELECT room_id, COUNT(*) AS booked
         FROM bookings
         WHERE status = 'Approved'
-        GROUP BY hostel_name, room_number
-    ) b ON r.hostel_name = b.hostel_name AND r.room_number = b.room_number
+        GROUP BY room_id
+    ) b ON r.id = b.room_id
     ORDER BY r.hostel_name, r.room_number
 ");
 ?>
@@ -28,7 +28,7 @@ $rooms = mysqli_query($conn, "
         <h5 class="card-title"><?= htmlspecialchars($room['hostel_name']) ?> - Room <?= htmlspecialchars($room['room_number']) ?></h5>
         <p class="card-text">
           Type: <?= $room['room_type'] ?><br>
-          Price: UGX. <?= $room['price'] ?>/Sem.<br>
+          Price: UGX. <?= $room['price'] ?>/Sem<br>
           Availability: <strong><?= $available > 0 ? "$available / {$room['capacity']}" : '<span class="text-danger">Full</span>' ?></strong>
         </p>
         <?php if ($available > 0): ?>
@@ -41,5 +41,4 @@ $rooms = mysqli_query($conn, "
   </div>
 <?php endwhile; ?>
 </div>
-
 <?php include '../includes/footer.php'; ?>

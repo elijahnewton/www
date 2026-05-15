@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+if (session_status() === PHP_SESSION_NONE) session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,11 +7,11 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel Booking System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
 <body>
-<nav class="navbar navbar-dark bg-dark">  <!-- Removed navbar-expand-lg to always collapse -->
+<nav class="navbar navbar-dark bg-dark">
   <div class="container-fluid">
     <a class="navbar-brand" href="../index.php">🏠 Hostel Booking</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -28,8 +26,8 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item"><a class="nav-link" href="../student/my_bookings.php">📋 My Bookings</a></li>
             <?php elseif ($_SESSION['role'] == 'admin'): ?>
                 <li class="nav-item"><a class="nav-link" href="../admin/dashboard.php">📊 Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="../admin/manage_rooms.php">🏨 Manage Rooms</a></li>
                 <li class="nav-item"><a class="nav-link" href="../admin/manage_bookings.php">📝 Manage Bookings</a></li>
+                <li class="nav-item"><a class="nav-link" href="../admin/manage_rooms.php">🏨 Manage Rooms</a></li>
             <?php endif; ?>
             <li class="nav-item"><a class="nav-link text-warning" href="../logout.php">🚪 Logout (<?= htmlspecialchars($_SESSION['user_name']) ?>)</a></li>
         <?php else: ?>

@@ -18,15 +18,13 @@ CREATE TABLE users (
 CREATE TABLE bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
-    hostel_name VARCHAR(100) NOT NULL,
-    room_number VARCHAR(20) NOT NULL,
-    room_type VARCHAR(20) NOT NULL,
-    price DECIMAL(10,2) NOT NULL,
+    room_id INT NOT NULL,
     checkin_date DATE NOT NULL,
     booking_date DATE NOT NULL,
     status VARCHAR(20) DEFAULT 'Pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
 );
 
 CREATE TABLE rooms (

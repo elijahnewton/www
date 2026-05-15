@@ -8,7 +8,6 @@ $total_students = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt
 $pending = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM bookings WHERE status='Pending'"))['cnt'];
 $approved = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM bookings WHERE status='Approved'"))['cnt'];
 ?>
-
 <h2>Admin Dashboard</h2>
 <div class="row mt-4">
   <div class="col-md-4"><div class="card text-white bg-primary mb-3"><div class="card-body"><h5>Total Students</h5><p class="display-6"><?= $total_students ?></p></div></div></div>
@@ -18,21 +17,18 @@ $approved = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as cnt FROM 
 
 <h4 class="mt-4">Room Occupancy</h4>
 <table class="table table-bordered table-striped">
-<thead class="table-dark">
-    <tr><th>Hostel</th><th>Room</th><th>Capacity</th><th>Booked</th><th>Available</th></tr>
-</thead>
+<thead class="table-dark"><tr><th>Hostel</th><th>Room</th><th>Capacity</th><th>Booked</th><th>Available</th></tr></thead>
 <tbody>
 <?php
 $rooms = mysqli_query($conn, "
-    SELECT r.*,
-           COALESCE(b.booked, 0) AS booked
+    SELECT r.*, COALESCE(b.booked, 0) AS booked
     FROM rooms r
     LEFT JOIN (
-        SELECT hostel_name, room_number, COUNT(*) AS booked
+        SELECT room_id, COUNT(*) AS booked
         FROM bookings
         WHERE status = 'Approved'
-        GROUP BY hostel_name, room_number
-    ) b ON r.hostel_name = b.hostel_name AND r.room_number = b.room_number
+        GROUP BY room_id
+    ) b ON r.id = b.room_id
     ORDER BY r.hostel_name, r.room_number
 ");
 while ($r = mysqli_fetch_assoc($rooms)) {
@@ -48,5 +44,4 @@ while ($r = mysqli_fetch_assoc($rooms)) {
 ?>
 </tbody>
 </table>
-
 <?php include '../includes/footer.php'; ?>
