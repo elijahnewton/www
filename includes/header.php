@@ -28,6 +28,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item"><a class="nav-link" href="../student/my_bookings.php">📋 My Bookings</a></li>
             <?php elseif ($_SESSION['role'] == 'admin'): ?>
                 <li class="nav-item"><a class="nav-link" href="../admin/dashboard.php">📊 Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="../admin/manage_rooms.php">🏨 Manage Rooms</a></li>
                 <li class="nav-item"><a class="nav-link" href="../admin/manage_bookings.php">📝 Manage Bookings</a></li>
             <?php endif; ?>
             <li class="nav-item"><a class="nav-link text-warning" href="../logout.php">🚪 Logout (<?= htmlspecialchars($_SESSION['user_name']) ?>)</a></li>
